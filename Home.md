@@ -1,3 +1,3 @@
 Welcome to the ForestSaver wiki!
 
-[Tech info](techinfo)
+[Tech info](Tech-info)

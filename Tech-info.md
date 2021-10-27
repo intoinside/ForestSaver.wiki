@@ -14,6 +14,8 @@ dalle direttive .import.
   .import binary "./maps/map1.bin"
 * = $4800 "Map2"
   .import binary "./maps/map2.bin"
+* = $4c00 "Map3"
+  .import binary "./maps/map3.bin"
 ```
 Per usufruire dell'area da $a000 a $bfff, ho disabilitato il Basic: essendo un programma in assembly, a parte la prima operazione SYS, non è richiesto.
 
@@ -22,21 +24,17 @@ Essendo previsti 3 livelli + intro, sono necessarie quattro screen memory che sa
 * $4400-$47ff Livello 1
 * $4800-$4bff Livello 2
 * $4c00-$4fff Livello 3
-* $5000-$53ff Livello 4
+* $5000-$53ff Area dummy
 
-Con questa organizzazione è presumibile che gli sprite occuperanno lo spazio a partire da $6000. In questo modo, gli sprite avranno a disposizione tutto lo spazio restante nel Vic bank 1, da $6000 a $77ff.
+Con questa organizzazione è presumibile che gli sprite occuperanno lo spazio a partire da $6000. In questo modo, gli sprite avranno a disposizione tutto lo spazio restante nel Vic bank 1, da $5400 a $77ff.
 Dato che ogni sprite occupa 63 bytes più 1 di padding (cioè $40), saturando tutta la memoria ipotizzata, potenzialmente si possono inserire fino a 95 sprite.
 Per fare due conti esplicativi:
-* $77ff - $6000 = $17ff cioè 6143 bytes a disposizione
-* (spazio totale a disposizione) $17ff / (dimensione di ogni sprite) $40 = $5f cioè 95 sprite
-
-L'indirizzo $6000 è stato scelto per avere spazio per l'eventuale aggiunta di livelli da mappare sulle screen memory disponibili. Da $5400 a $5fff si possono mappare ulteriori 2 screen.
-
-Se volessimo utilizzare tutta la memoria disponibile nel bank 1, gli sprite possono partire da $5400:
 * $77ff - $5400 = $23ff cioè 9215 bytes a disposizione
 * (spazio totale a disposizione) $23ff / (dimensione di ogni sprite) $40 = $8f cioè 143 sprite
 
-Al momento, i livelli ipotizzati sono 3 (quindi fino a $4fff), per comodità e, soprattutto in previsione di avere tanti sprite, verranno posizionati a partire da $5400 (lasciando quindi spazio per un ulteriore livello).
+Per comodità di gestione del passaggio da un livello all'altro è stata stabilita la presenza di un'area di memoria (denominata area dummy) dedicata a mantenere la mappa originale del livello all'indirizzo $5000-$53ff. E' identificata come una label, quindi facilmente modificabile, e potrebbe essere anche allocata anche fuori dal Vic bank, rendendo perciò disponibile ulteriore spazio.
+
+Al momento, i livelli ipotizzati sono 3 (quindi fino a $4fff), per comodità e, soprattutto in previsione di avere tanti sprite, verranno posizionati a partire da $5400 (lasciando quindi spazio per un ulteriore livello spostando l'area dummy).
 Si possono ricavare altre zone di memoria (esterne al bank 1) dove posizionare eventuali ulteriori sprite, ma per utilizzarli sarà necessario fare un bank switch (rimappando anche le screen memory) oppure una copia on-the-fly degli sprite all'interno del bank. Per ora non è necessario ricorrere a questi stratagemmi.
 
 ```
@@ -65,5 +63,6 @@ CharColors:
 ```
 
 I dati inseriti in questa porzione di memoria sono "tampone" nel senso che verranno utilizzati come base per mappare i colori al cambio del puntamento della screen memory.
+Quando il gioco sarà completo si valuterà lo spostamento della CharColors su altra area per ottimizzare le dimensioni del prg finale.
 
 TBD

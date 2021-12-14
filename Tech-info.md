@@ -26,7 +26,7 @@ Essendo previsti 3 livelli + intro, sono necessarie quattro screen memory che sa
 * $4c00-$4fff Livello 3
 * $5000-$53ff Area dummy
 
-Con questa organizzazione è presumibile che gli sprite occuperanno lo spazio a partire da $6000. In questo modo, gli sprite avranno a disposizione tutto lo spazio restante nel Vic bank 1, da $5400 a $77ff.
+Con questa organizzazione è presumibile che gli sprite occuperanno lo spazio a partire da $5400. In questo modo, gli sprite avranno a disposizione tutto lo spazio restante nel Vic bank 1, da $5400 a $77ff. All'indirizzo $7800 sarà presente la char memory che verrà illustrata dopo.
 Dato che ogni sprite occupa 63 bytes più 1 di padding (cioè $40), saturando tutta la memoria ipotizzata, potenzialmente si possono inserire fino a 95 sprite.
 Per fare due conti esplicativi:
 * $77ff - $5400 = $23ff cioè 9215 bytes a disposizione
@@ -34,7 +34,7 @@ Per fare due conti esplicativi:
 
 Per comodità di gestione del passaggio da un livello all'altro è stata stabilita la presenza di un'area di memoria (denominata area dummy) dedicata a mantenere la mappa originale del livello all'indirizzo $5000-$53ff. E' identificata come una label, quindi facilmente modificabile, e potrebbe essere anche allocata anche fuori dal Vic bank, rendendo perciò disponibile ulteriore spazio.
 
-Al momento, i livelli ipotizzati sono 3 (quindi fino a $4fff), per comodità e, soprattutto in previsione di avere tanti sprite, verranno posizionati a partire da $5400 (lasciando quindi spazio per un ulteriore livello spostando l'area dummy).
+Al momento, i livelli ipotizzati sono 3 (quindi fino a $4fff), per comodità e, soprattutto in previsione di avere tanti sprite, verranno posizionati a partire da $5400 (senza spazi per un ulteriore livello).
 Si possono ricavare altre zone di memoria (esterne al bank 1) dove posizionare eventuali ulteriori sprite, ma per utilizzarli sarà necessario fare un bank switch (rimappando anche le screen memory) oppure una copia on-the-fly degli sprite all'interno del bank. Per ora non è necessario ricorrere a questi stratagemmi.
 
 ```
